@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coming Soon — Pureal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="index.html" rel="stylesheet" />
+  <style>
+    /* ── Tokens (mirrored from main site) ── */
+    :root {
+      --bg:      #0a0a0a;
+      --bg2:     #111111;
+      --surface: #1c1c1c;
+      --border:  rgba(255,255,255,0.08);
+      --text:    #f0ede8;
+      --muted:   #888880;
+      --faint:   rgba(240,237,232,0.35);
+      --accent:  #c9a96e;
+      --accent2: #e2d5c0;
+      --acc-dim: rgba(201,169,110,0.12);
+      --ff-d:    'Unbounded', sans-serif;
+      --ff-b:    'DM Sans', sans-serif;
+      --ease:    cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body {
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ff-b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Background grid decoration ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 20%, var(--bg) 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Animated accent orb ── */
+    .orb {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: orbPulse 5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Main card ── */
+    .card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 4rem 3rem;
+      max-width: 600px;
+      width: 90%;
+      animation: fadeUp 0.9s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    /* Logo-mark */
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background: var(--accent);
+      border-radius: 12px;
+      font-family: var(--ff-d);
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--bg);
+      margin-bottom: 2.5rem;
+      box-shadow: 0 0 32px rgba(201,169,110,0.3);
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      font-family: var(--ff-d);
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow-line {
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Big heading */
+    .heading {
+      font-family: var(--ff-d);
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+    .heading span {
+      color: var(--accent);
+    }
+
+    /* Sub text */
+    .subtext {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      max-width: 40ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 2.5rem;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--ff-d);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 999px;
+      animation: progressIn 1.4s 0.6s var(--ease) forwards;
+    }
+
+    /* Back button */
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.8rem 2rem;
+      border: 1px solid rgba(201,169,110,0.35);
+      border-radius: 999px;
+      font-family: var(--ff-d);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn-back:hover {
+      background: var(--acc-dim);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .btn-back svg { flex-shrink: 0; }
+
+    /* Divider */
+    .divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+      margin: 2rem auto;
+    }
+
+    /* Footer note */
+    .footer-note {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      color: var(--faint);
+      letter-spacing: 0.05em;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbPulse {
+      0%,100% { transform: translate(-50%,-50%) scale(1);   opacity: 1; }
+      50%      { transform: translate(-50%,-50%) scale(1.1); opacity: 0.6; }
+    }
+    @keyframes progressIn {
+      to { width: 62%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb" aria-hidden="true"></div>
+
+  <div class="card">
+    <div class="logo-mark" aria-hidden="true">P</div>
+
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      Pureal
+      <span class="eyebrow-line"></span>
+    </div>
+
+    <h1 class="heading">
+      Coming<br/><span>Soon…</span>
+    </h1>
+
+    <p class="subtext">
+      This section is under construction. Our team is working hard to bring you
+      something exceptional. Stay tuned.
+    </p>
+
+    <div class="progress-wrap" aria-label="Development progress: 62%">
+      <div class="progress-label">
+        <span>Development Progress</span>
+        <span>62%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <a href="index.html" class="btn-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </svg>
+      Back to Home
+    </a>
+  </div>
+
+  <p class="footer-note">© 2025 Pureal Technology Ltd.</p>
+</body>
+</html>

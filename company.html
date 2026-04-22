@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company — Pureal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="index.html" rel="stylesheet" />
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --bg:      #0a0a0a;
+      --bg2:     #111111;
+      --bg3:     #181818;
+      --surface: #1c1c1c;
+      --border:  rgba(255,255,255,0.08);
+      --text:    #f0ede8;
+      --muted:   #888880;
+      --faint:   rgba(240,237,232,0.35);
+      --accent:  #c9a96e;
+      --accent2: #e2d5c0;
+      --acc-dim: rgba(201,169,110,0.12);
+      --ff-d:    'Unbounded', sans-serif;
+      --ff-b:    'DM Sans', sans-serif;
+      --ease:    cubic-bezier(0.16, 1, 0.3, 1);
+      --max-w:   1100px;
+      --g:       clamp(1.5rem, 5vw, 4.5rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ff-b);
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ──────────────────────── HEADER ── */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      height: 66px;
+      display: flex;
+      align-items: center;
+    }
+    .hdr-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--g);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .hdr-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-d);
+      font-size: 0.9rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: var(--ff-d);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: var(--ff-d);
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .btn-back:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--acc-dim);
+    }
+
+    /* ──────────────────────── PAGE HERO ── */
+    .page-hero {
+      padding: 6rem var(--g) 4rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: var(--ff-d);
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow-line { display: block; width: 28px; height: 1px; background: var(--accent); }
+    .page-hero h1 {
+      font-family: var(--ff-d);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.25rem;
+    }
+    .page-hero h1 span { color: var(--accent); }
+    .page-hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.75;
+    }
+
+    /* ──────────────────────── NAV PILLS ── */
+    .section-nav {
+      position: sticky;
+      top: 66px;
+      z-index: 90;
+      background: rgba(10,10,10,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--g);
+    }
+    .section-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .section-nav-inner::-webkit-scrollbar { display: none; }
+    .snav-link {
+      display: block;
+      padding: 1rem 1.4rem;
+      font-family: var(--ff-d);
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .snav-link:hover,
+    .snav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ──────────────────────── SECTIONS ── */
+    .co-section {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 5rem var(--g);
+      border-bottom: 1px solid var(--border);
+    }
+    .co-section:last-of-type { border-bottom: none; }
+
+    .sec-label {
+      display: inline-block;
+      font-family: var(--ff-d);
+      font-size: 0.58rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .sec-heading {
+      font-family: var(--ff-d);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .sec-body {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Cards grid ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px,100%), 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .info-card:hover {
+      border-color: rgba(201,169,110,0.25);
+      transform: translateY(-4px);
+    }
+    .ic-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+    .ic-title {
+      font-family: var(--ff-d);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+    }
+    .ic-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── Stats row ── */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .stat-box {
+      flex: 1;
+      min-width: 150px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-family: var(--ff-d);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 200;
+      color: var(--text);
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+    .stat-box .num span { color: var(--accent); font-size: 1.2rem; vertical-align: super; }
+    .stat-box .lbl {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── Values list ── */
+    .values-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-top: 2rem;
+      max-width: 680px;
+    }
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.25s;
+    }
+    .value-item:hover { border-color: rgba(201,169,110,0.22); }
+    .vi-num {
+      font-family: var(--ff-d);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      min-width: 24px;
+      padding-top: 0.15rem;
+    }
+    .vi-content h4 {
+      font-family: var(--ff-d);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+    .vi-content p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── Job openings ── */
+    .jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+    .job-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .job-item:hover {
+      border-color: rgba(201,169,110,0.22);
+      transform: translateX(4px);
+    }
+    .job-info { flex: 1; }
+    .job-title { font-family: var(--ff-d); font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+    .job-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .job-tag {
+      font-size: 0.68rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: var(--acc-dim);
+      border: 1px solid rgba(201,169,110,0.18);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .job-arrow { color: var(--muted); font-size: 1.1rem; transition: color 0.2s, transform 0.2s; }
+    .job-item:hover .job-arrow { color: var(--accent); transform: translateX(4px); }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .news-card:hover { border-color: rgba(201,169,110,0.22); transform: translateY(-4px); }
+    .news-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .news-body { padding: 1.4rem; }
+    .news-date { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+    .news-title { font-family: var(--ff-d); font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 0.55rem; }
+    .news-text { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Sustainability progress ── */
+    .goal-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2.5rem; max-width: 680px; }
+    .goal-item { }
+    .goal-head { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .goal-name { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+    .goal-pct  { font-family: var(--ff-d); font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+    .goal-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .goal-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 999px;
+      transform-origin: left;
+      animation: growBar 1.2s 0.3s var(--ease) both;
+    }
+    @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* ── Contact highlight box ── */
+    .contact-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem 1.75rem;
+      background: var(--acc-dim);
+      border: 1px solid rgba(201,169,110,0.22);
+      border-radius: 14px;
+      margin-top: 2rem;
+      max-width: 480px;
+    }
+    .contact-box svg { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+    .contact-box-body { display: flex; flex-direction: column; gap: 0.2rem; }
+    .contact-box-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .contact-box-val { font-size: 1rem; font-weight: 500; color: var(--text); }
+    a.contact-box-val:hover { color: var(--accent); }
+
+    /* ──────────────────────── FOOTER ── */
+    .co-footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2rem var(--g);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 100%;
+    }
+    .co-footer p { font-size: 0.75rem; color: var(--faint); }
+    .co-footer a {
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .co-footer a:hover { color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .co-section { animation: fadeUp 0.7s var(--ease) both; }
+
+    @media (max-width: 600px) {
+      .stats-row { gap: 0.9rem; }
+      .job-item { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="hdr">
+    <div class="hdr-inner">
+      <a href="index.html" class="hdr-logo" aria-label="Pureal Home">
+        <div class="logo-mark" aria-hidden="true">P</div>
+        <span class="logo-text">PUREAL</span>
+      </a>
+      <a href="index.html" class="btn-back">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </header>
+
+  <!-- ── Page Hero ── -->
+  <div class="page-hero">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      The Company
+      <span class="eyebrow-line"></span>
+    </div>
+    <h1>Pureal<br/><span>Technology Ltd.</span></h1>
+    <p>Engineering intelligent air and hair-care products for the future. Founded in Tashkent, built for the world.</p>
+  </div>
+
+  <!-- ── Section Nav ── -->
+  <nav class="section-nav" aria-label="Jump to section">
+    <div class="section-nav-inner">
+      <a href="#about"          class="snav-link active">About</a>
+      <a href="#careers"        class="snav-link">Careers</a>
+      <a href="#business"       class="snav-link">For Business</a>
+      <a href="#newsroom"       class="snav-link">Newsroom</a>
+      <a href="#sustainability" class="snav-link">Sustainability</a>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════ -->
+  <section class="co-section" id="about">
+    <span class="sec-label">About Us</span>
+    <h2 class="sec-heading">A Different Kind<br/>of Engineering Company</h2>
+    <p class="sec-body">
+      Pureal was founded with a single obsession: understand the physics of air and hair better than anyone else on the planet, then build devices that act on that knowledge. We don't ship products until they genuinely work better than anything available. That stubbornness has taken us from a two-person workshop in Tashkent to a global technology brand trusted in 40+ countries.
+    </p>
+    <p class="sec-body">
+      Every product begins with years of research. Our engineers study the micro-structure of human hair, model airstream dynamics in simulation, and prototype relentlessly before a single unit reaches a customer. The result is technology that feels almost prescient — it knows what your hair needs before you do.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="num">6<span>yrs</span></div>
+        <div class="lbl">Avg R&amp;D per product</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">40<span>+</span></div>
+        <div class="lbl">Countries shipped to</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">380<span>+</span></div>
+        <div class="lbl">Engineers &amp; Scientists</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">120<span>+</span></div>
+        <div class="lbl">Patents filed</div>
+      </div>
+    </div>
+
+    <div class="cards-grid" style="margin-top:3rem">
+      <div class="info-card">
+        <div class="ic-icon">🎯</div>
+        <div class="ic-title">Mission</div>
+        <p class="ic-text">Build precision technology that genuinely improves people's daily experience — not products that merely exist.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🔬</div>
+        <div class="ic-title">Research First</div>
+        <p class="ic-text">Every Pureal product starts in the lab, not the boardroom. We solve the science before we solve the market.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🌍</div>
+        <div class="ic-title">Made for Everyone</div>
+        <p class="ic-text">Luxury performance should not be a luxury price. We push engineering efficiency so world-class results are accessible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CAREERS
+  ════════════════════════════════════ -->
+  <section class="co-section" id="careers">
+    <span class="sec-label">Careers</span>
+    <h2 class="sec-heading">Build the Future<br/>with Us</h2>
+    <p class="sec-body">
+      We're a team of engineers, scientists, designers, and problem-solvers who believe that technology should earn its place in the world. We value curiosity over credentials, and results over process. If you want your work to matter, you might belong here.
+    </p>
+
+    <div class="values-list">
+      <div class="value-item">
+        <span class="vi-num">01</span>
+        <div class="vi-content">
+          <h4>Ownership Mentality</h4>
+          <p>Every person at Pureal owns their domain completely. No hand-offs, no diffusion of responsibility.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <span class="vi-num">02</span>
+        <div class="vi-content">
+          <h4>Radical Honesty</h4>
+          <p>We tell the truth about what's working and what isn't. Comfort and clarity are not at odds.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <span class="vi-num">03</span>
+        <div class="vi-content">
+          <h4>Long-term Thinking</h4>
+          <p>We build products for decades, not quarters. The same lens applies to how we treat our people.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--ff-d);font-size:0.85rem;font-weight:700;letter-spacing:0.04em;color:var(--text);margin-top:3rem;margin-bottom:0.5rem;">Open Positions</h3>
+
+    <div class="jobs-list">
+      <div class="job-item">
+        <div class="job-info">
+          <div class="job-title">Senior Aerodynamics Engineer</div>
+          <div class="job-meta">
+            <span class="job-tag">Tashkent</span>
+            <span class="job-tag">Full-time</span>
+            <span class="job-tag">R&amp;D</span>
+          </div>
+        </div>
+        <span class="job-arrow">→</span>
+      </div>
+      <div class="job-item">
+        <div class="job-info">
+          <div class="job-title">Electronics Hardware Designer</div>
+          <div class="job-meta">
+            <span class="job-tag">Remote</span>
+            <span class="job-tag">Full-time</span>
+            <span class="job-tag">Hardware</span>
+          </div>
+        </div>
+        <span class="job-arrow">→</span>
+      </div>
+      <div class="job-item">
+        <div class="job-info">
+          <div class="job-title">Senior Product Designer (Industrial)</div>
+          <div class="job-meta">
+            <span class="job-tag">Tashkent</span>
+            <span class="job-tag">Full-time</span>
+            <span class="job-tag">Design</span>
+          </div>
+        </div>
+        <span class="job-arrow">→</span>
+      </div>
+      <div class="job-item">
+        <div class="job-info">
+          <div class="job-title">Regional Sales Manager — Central Asia</div>
+          <div class="job-meta">
+            <span class="job-tag">Tashkent</span>
+            <span class="job-tag">Full-time</span>
+            <span class="job-tag">Sales</span>
+          </div>
+        </div>
+        <span class="job-arrow">→</span>
+      </div>
+    </div>
+
+    <!-- Contact for careers -->
+    <div class="contact-box" style="margin-top:2.5rem">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <div class="contact-box-body">
+        <span class="contact-box-label">Careers Enquiries</span>
+        <a href="mailto:careers@pureal.uz" class="contact-box-val">careers@pureal.uz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       FOR BUSINESS
+  ════════════════════════════════════ -->
+  <section class="co-section" id="business">
+    <span class="sec-label">For Business</span>
+    <h2 class="sec-heading">Partner with<br/>Pureal</h2>
+    <p class="sec-body">
+      Whether you're outfitting a chain of luxury salons, sourcing premium hair-care solutions for a hospitality brand, or building a retail distribution channel, Pureal offers dedicated B2B programmes designed around your scale and timeline.
+    </p>
+
+    <div class="cards-grid">
+      <div class="info-card">
+        <div class="ic-icon">✂️</div>
+        <div class="ic-title">Salon &amp; Spa Programme</div>
+        <p class="ic-text">Bulk pricing, service contracts, and dedicated account management for professional hair salons and spas.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🏨</div>
+        <div class="ic-title">Hospitality &amp; Hotels</div>
+        <p class="ic-text">Custom-configured products with hotel branding options and unified warranty management across properties.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🏪</div>
+        <div class="ic-title">Retail Distribution</div>
+        <p class="ic-text">Authorised reseller agreements with marketing co-op, training support, and competitive margin structures.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🎓</div>
+        <div class="ic-title">Education Sector</div>
+        <p class="ic-text">Discounted rates and curriculum-aligned training kits for cosmetology schools and professional training academies.</p>
+      </div>
+    </div>
+
+    <div class="contact-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <div class="contact-box-body">
+        <span class="contact-box-label">Главный менеджер по продажам</span>
+        <a href="tel:+998956261705" class="contact-box-val">+998 95 626 17 05</a>
+      </div>
+    </div>
+
+    <div class="contact-box" style="margin-top:1rem">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <div class="contact-box-body">
+        <span class="contact-box-label">Business Enquiries</span>
+        <a href="mailto:business@pureal.uz" class="contact-box-val">business@pureal.uz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       NEWSROOM
+  ════════════════════════════════════ -->
+  <section class="co-section" id="newsroom">
+    <span class="sec-label">Newsroom</span>
+    <h2 class="sec-heading">Latest from<br/>Pureal</h2>
+    <p class="sec-body">Press releases, product announcements, and company updates.</p>
+
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img" aria-hidden="true">📰</div>
+        <div class="news-body">
+          <div class="news-date">14 April 2025</div>
+          <div class="news-title">Pureal Launches SilkWave Absolute in Central Asian Markets</div>
+          <p class="news-text">The AI-powered hair dryer is now available in Uzbekistan, Kazakhstan, and Kyrgyzstan through authorised retail partners.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img" aria-hidden="true">🏆</div>
+        <div class="news-body">
+          <div class="news-date">2 March 2025</div>
+          <div class="news-title">AirFlow Pro Wins Red Dot Design Award 2025</div>
+          <p class="news-text">The AirFlow Pro's combination of industrial design excellence and engineering innovation earns the industry's most prestigious recognition.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img" aria-hidden="true">🔬</div>
+        <div class="news-body">
+          <div class="news-date">18 Jan 2025</div>
+          <div class="news-title">Pureal Research Lab Expands to 200 Engineers</div>
+          <p class="news-text">The Tashkent R&amp;D centre doubles its engineering headcount as the company prepares to launch three new product lines in 2025.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-box" style="margin-top:3rem">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <div class="contact-box-body">
+        <span class="contact-box-label">Press &amp; Media Enquiries</span>
+        <a href="mailto:press@pureal.uz" class="contact-box-val">press@pureal.uz</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       SUSTAINABILITY
+  ════════════════════════════════════ -->
+  <section class="co-section" id="sustainability">
+    <span class="sec-label">Sustainability</span>
+    <h2 class="sec-heading">Engineering<br/>Responsibly</h2>
+    <p class="sec-body">
+      Precision engineering and environmental responsibility aren't in conflict — they're the same thing. A motor built to last 10 years is a motor that doesn't end up in landfill. An efficient airstream is one that uses less energy. Every decision we make at the bench has a sustainability dimension.
+    </p>
+
+    <div class="goal-list">
+      <div class="goal-item">
+        <div class="goal-head">
+          <span class="goal-name">Recycled materials in packaging</span>
+          <span class="goal-pct">87%</span>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" style="width:87%"></div>
+        </div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-head">
+          <span class="goal-name">Product components recyclable at end-of-life</span>
+          <span class="goal-pct">74%</span>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" style="width:74%"></div>
+        </div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-head">
+          <span class="goal-name">Energy reduction in manufacturing (vs 2022)</span>
+          <span class="goal-pct">31%</span>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" style="width:31%"></div>
+        </div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-head">
+          <span class="goal-name">Target: Carbon neutral operations by 2030</span>
+          <span class="goal-pct">In progress</span>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" style="width:40%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid" style="margin-top:3rem">
+      <div class="info-card">
+        <div class="ic-icon">♻️</div>
+        <div class="ic-title">Take-back Programme</div>
+        <p class="ic-text">Return any Pureal product at end of life and we'll handle responsible disassembly and material recovery — free of charge.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">⚡</div>
+        <div class="ic-title">Low-power Motor Design</div>
+        <p class="ic-text">Our V9 motor achieves the same airflow as 1800W conventional motors at under 1200W. Less energy, same result.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">📦</div>
+        <div class="ic-title">Minimal Packaging</div>
+        <p class="ic-text">No plastic bags. No foam. All Pureal packaging ships flat-packed in FSC-certified recycled cardboard and soy-based inks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="co-footer">
+    <p>© 2025 Pureal Technology Ltd. All rights reserved.</p>
+    <a href="index.html">← Back to main site</a>
+  </footer>
+
+  <script>
+    // Highlight active section nav link on scroll
+    const links  = document.querySelectorAll('.snav-link');
+    const sects  = [...links].map(l => document.querySelector(l.getAttribute('href')));
+    const hdrH   = 66 + 44; // header + section nav
+
+    function setActive() {
+      let active = 0;
+      sects.forEach((s, i) => {
+        if (s && s.getBoundingClientRect().top <= hdrH + 40) active = i;
+      });
+      links.forEach((l, i) => l.classList.toggle('active', i === active));
+    }
+
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  </script>
+</body>
+</html>

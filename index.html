@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pureal — The Future of Hair Care</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════ NAVIGATION ══════════════ -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Pureal Home">
+        <span class="logo-mark">~</span>
+        <span class="logo-text">PUREAL</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#products">Products</a>
+        <a href="#technology">Technology</a>
+        <a href="company.html#about">About</a>
+        <a href="#" class="nav-cta">Shop Now</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="region-badge" id="regionBadge" aria-label="Current region">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="regionLabel">Loading…</span>
+        </span>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="overlayMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════ FULLSCREEN OVERLAY MENU ══════════════ -->
+  <div class="overlay-menu" id="overlayMenu" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <button class="overlay-close" id="overlayClose" aria-label="Close menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="overlay-inner">
+      <nav class="overlay-nav" aria-label="Full navigation">
+        <ul class="overlay-nav-primary">
+          <li><a href="#" class="overlay-link" data-index="0">Pureal Deals</a></li>
+          <li><a href="#" class="overlay-link" data-index="1">Vacuum cleaners</a></li>
+          <li><a href="#" class="overlay-link" data-index="2">Wet cleaners</a></li>
+          <li><a href="#" class="overlay-link" data-index="3">Hair care</a></li>
+          <li><a href="#" class="overlay-link" data-index="4">Air treatment</a></li>
+          <li><a href="#" class="overlay-link" data-index="5">Headphones</a></li>
+          <li><a href="#" class="overlay-link" data-index="6">Lighting</a></li>
+          <li><a href="#" class="overlay-link" data-index="7">Parts & Accessories</a></li>
+        </ul>
+        <ul class="overlay-nav-secondary">
+          <li><a href="#" data-index="8">Support</a></li>
+          <li><a href="#" data-index="9">Pureal Best Sellers</a></li>
+          <li><a href="#" data-index="10">Discover Pureal</a></li>
+          <li><a href="#" data-index="11">For Business</a></li>
+          <li><a href="#" data-index="12">Sign Up for Emails &amp; Updates</a></li>
+          <li><a href="#" data-index="13">Pureal Live</a></li>
+          <li><a href="#" data-index="14">Sign In / Join</a></li>
+          <li><a href="#" data-index="15">Pureal Certified Refurbished</a></li>
+          <li><a href="#" data-index="16">Find a Store</a></li>
+          <li><a href="#" data-index="17">Register Machine</a></li>
+          <li><a href="#" data-index="18">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="overlay-bottom">
+        <span class="overlay-region">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="overlayRegionLabel">Uzbekistan</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+  <!-- ══════════════ HERO SECTION ══════════════ -->
+  <section class="hero" id="hero" aria-label="Hero">
+    <div class="hero-video-wrap">
+      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1920&q=80">
+        <source src="assets/video1.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content aos-fade-up">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>Precision Engineering</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-heading">
+        <span class="hero-line" data-delay="0">Pureal:</span>
+        <span class="hero-line" data-delay="200">The Future of</span>
+        <span class="hero-line hero-accent" data-delay="400">Hair Care</span>
+      </h1>
+      <p class="hero-sub aos-fade-up" data-delay="600">
+        Ion-Sonic technology meets aerospace-grade engineering.<br/>
+        Redefine what your hair can feel like.
+      </p>
+      <div class="hero-actions aos-fade-up" data-delay="800">
+        <a href="#products" class="btn-primary">Shop Now</a>
+        <a href="#technology" class="btn-ghost">Explore Technology</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span></span>
+      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ STATS BAND ══════════════ -->
+  <section class="stats-band" aria-label="Key statistics">
+    <div class="stats-inner">
+      <div class="stat-item aos-fade-up" data-delay="0">
+        <span class="stat-num" data-target="13">0</span><span class="stat-unit">M</span>
+        <span class="stat-label">Digital motor RPM</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item aos-fade-up" data-delay="100">
+        <span class="stat-num" data-target="3">0</span><span class="stat-unit">×</span>
+        <span class="stat-label">Faster drying</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item aos-fade-up" data-delay="200">
+        <span class="stat-num" data-target="72">0</span><span class="stat-unit">B</span>
+        <span class="stat-label">Negative ions / sec</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item aos-fade-up" data-delay="300">
+        <span class="stat-num" data-target="4">0</span><span class="stat-unit">K</span>
+        <span class="stat-label">Heat sensors</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ PRODUCT SECTION ══════════════ -->
+  <section class="products" id="products" aria-labelledby="productsHeading">
+    <div class="section-header aos-fade-up">
+      <span class="section-eyebrow">Our Range</span>
+      <h2 id="productsHeading" class="section-title">Engineered for Hair</h2>
+      <p class="section-sub">Each model calibrated for a distinct hair science outcome.</p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Card 1 -->
+      <article class="product-card aos-fade-up" data-delay="0" aria-label="Pureal AirFlow Pro">
+        <div class="card-media">
+          <div class="card-img-wrap">
+            <img src="assets/photo1.jpg" alt="Pureal AirFlow Pro hair dryer in brushed titanium" loading="lazy" />
+          </div>
+          <div class="card-badge">New</div>
+          <div class="card-color-dots" aria-label="Available colours">
+            <span style="background:#b5a48b;" title="Titanium Brass"></span>
+            <span style="background:#2c2c2c;" title="Onyx Black"></span>
+            <span style="background:#e8e0d8;" title="Pearl White"></span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Ion-Sonic Technology</span>
+          <h3 class="card-name">AirFlow Pro</h3>
+          <p class="card-desc">72 billion negative ions per second eliminate frizz. 13M RPM Pureal V9 digital motor. Intelligent heat sensing fires 40× per second.</p>
+          <ul class="card-specs" aria-label="Specifications">
+            <li><span>Motor</span><span>V9 Digital · 13M RPM</span></li>
+            <li><span>Ion output</span><span>72 billion / sec</span></li>
+            <li><span>Heat modes</span><span>5 precise settings</span></li>
+            <li><span>Weight</span><span>385 g</span></li>
+          </ul>
+          <div class="card-footer">
+            <span class="card-price">$599</span>
+            <a href="#" class="card-cta">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="product-card aos-fade-up featured-card" data-delay="100" aria-label="Pureal SilkWave Absolute">
+        <div class="card-media">
+          <div class="card-img-wrap">
+            <img src="assets/SilkWave Absolute.png" alt="Pureal SilkWave Absolute hair dryer in rose nickel" loading="lazy" />
+          </div>
+          <div class="card-badge card-badge--gold">Bestseller</div>
+          <div class="card-color-dots" aria-label="Available colours">
+            <span style="background:#c9a0a0;" title="Rose Nickel"></span>
+            <span style="background:#8b9dbb;" title="Ceramic Blue"></span>
+            <span style="background:#d4c5a9;" title="Champagne"></span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">SilkSense™ AI</span>
+          <h3 class="card-name">SilkWave Absolute</h3>
+          <p class="card-desc">Our most intelligent dryer. SilkSense AI reads moisture levels in real time, adapting temperature every 0.2 seconds for zero heat damage.</p>
+          <ul class="card-specs" aria-label="Specifications">
+            <li><span>AI sensor</span><span>SilkSense™ moisture AI</span></li>
+            <li><span>Adapt cycle</span><span>Every 0.2 seconds</span></li>
+            <li><span>Attachments</span><span>7 magnetic</span></li>
+            <li><span>Weight</span><span>340 g</span></li>
+          </ul>
+          <div class="card-footer">
+            <span class="card-price">$749</span>
+            <a href="#" class="card-cta">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="product-card aos-fade-up" data-delay="200" aria-label="Pureal CrystalJet Lite">
+        <div class="card-media">
+          <div class="card-img-wrap">
+            <img src="assets/CrystalJet Lite.png" alt="Pureal CrystalJet Lite compact hair dryer in arctic white" loading="lazy" />
+          </div>
+          <div class="card-badge card-badge--blue">Travel</div>
+          <div class="card-color-dots" aria-label="Available colours">
+            <span style="background:#e4eef4;" title="Arctic White"></span>
+            <span style="background:#4a7c8c;" title="Teal Slate"></span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">UltraLight Series</span>
+          <h3 class="card-name">CrystalJet Lite</h3>
+          <p class="card-desc">At 290 g, the lightest professional dryer Pureal has ever made. Foldable handle, dual-voltage universal power, full-size performance in carry-on form.</p>
+          <ul class="card-specs" aria-label="Specifications">
+            <li><span>Weight</span><span>290 g · foldable</span></li>
+            <li><span>Voltage</span><span>100–240 V universal</span></li>
+            <li><span>Motor</span><span>V7 Micro Digital</span></li>
+            <li><span>Cord</span><span>2.8 m swivel</span></li>
+          </ul>
+          <div class="card-footer">
+            <span class="card-price">$449</span>
+            <a href="#" class="card-cta">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="product-card aos-fade-up" data-delay="300" aria-label="Pureal NovaCurl Studio">
+        <div class="card-media">
+          <div class="card-img-wrap">
+            <img src="assets/NovaCurl Studio.png" alt="Pureal NovaCurl Studio styling tool in midnight chrome" loading="lazy" />
+          </div>
+          <div class="card-badge card-badge--purple">Pro</div>
+          <div class="card-color-dots" aria-label="Available colours">
+            <span style="background:#1a1a2e;" title="Midnight Chrome"></span>
+            <span style="background:#8b6914;" title="Amber Gold"></span>
+            <span style="background:#3d2c2c;" title="Deep Mahogany"></span>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">CurlFormula™ 3D</span>
+          <h3 class="card-name">NovaCurl Studio</h3>
+          <p class="card-desc">360° rotating air barrel creates salon-level curls without heat clamps. Coanda airflow wraps and sets each strand, protecting natural structure.</p>
+          <ul class="card-specs" aria-label="Specifications">
+            <li><span>Barrel rotation</span><span>360° Coanda airflow</span></li>
+            <li><span>Curl modes</span><span>3 clockwise · 3 counter</span></li>
+            <li><span>Heat shield</span><span>ThermaGuard ceramic</span></li>
+            <li><span>Weight</span><span>410 g</span></li>
+          </ul>
+          <div class="card-footer">
+            <span class="card-price">$679</span>
+            <a href="#" class="card-cta">Add to Cart</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ TECHNOLOGY SECTION ══════════════ -->
+  <section class="technology" id="technology" aria-labelledby="techHeading">
+    <div class="tech-visual" aria-hidden="true">
+      <div class="tech-rings">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="ring ring-4"></div>
+        <div class="ring-core">
+          <span>V9</span>
+        </div>
+      </div>
+    </div>
+    <div class="tech-content aos-fade-up">
+      <span class="section-eyebrow">Core Technology</span>
+      <h2 id="techHeading" class="section-title">Ion-Sonic<br/>Engineering</h2>
+      <p class="tech-body">The Pureal V9 digital motor spins at 13 million RPM — 6× faster than any conventional motor. Housed in our aerospace-grade titanium shell, it generates a precisely controlled airstream that carries 72 billion negative ions per second directly to your hair shaft.</p>
+      <div class="tech-pillars">
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true">◈</div>
+          <h3>Digital Motor V9</h3>
+          <p>Engineered with impeller geometry derived from aerospace compressor blade design.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true">◉</div>
+          <h3>Glass Bead Thermistor</h3>
+          <p>Measures airstream temperature 40 times per second — preventing heat damage before it starts.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true">◎</div>
+          <h3>Acoustic Silencer</h3>
+          <p>Helmholtz silencer engineered to cancel the motor frequency. 30% quieter than competitors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ TESTIMONIALS BAND ══════════════ -->
+  <section class="testimonials" aria-label="Customer testimonials">
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonials-inner" id="testimonialsInner">
+        <blockquote class="tcard">
+          <p>"The AirFlow Pro dried my hair in half the usual time. No frizz, no heat damage. I can't go back."</p>
+          <footer>— Leila M., Tashkent</footer>
+        </blockquote>
+        <blockquote class="tcard">
+          <p>"The SilkWave Absolute is genuinely a work of art. It feels like it should be in a museum, not my bathroom."</p>
+          <footer>— Sophie T., London</footer>
+        </blockquote>
+        <blockquote class="tcard">
+          <p>"CrystalJet Lite travels with me everywhere. Tiny footprint, massive power. I recommend it to everyone."</p>
+          <footer>— Nadia R., Dubai</footer>
+        </blockquote>
+        <blockquote class="tcard">
+          <p>"NovaCurl Studio gives me professional curls at home. Coanda technology is no gimmick — it genuinely works."</p>
+          <footer>— Yuki H., Tokyo</footer>
+        </blockquote>
+        <blockquote class="tcard">
+          <p>"The AirFlow Pro dried my hair in half the usual time. No frizz, no heat damage. I can't go back."</p>
+          <footer>— Leila M., Tashkent</footer>
+        </blockquote>
+        <blockquote class="tcard">
+          <p>"The SilkWave Absolute is genuinely a work of art. It feels like it should be in a museum, not my bathroom."</p>
+          <footer>— Sophie T., London</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CTA BAND ══════════════ -->
+  <section class="cta-band" aria-label="Call to action">
+    <div class="cta-inner aos-fade-up">
+      <span class="section-eyebrow">Experience Pureal</span>
+      <h2 class="cta-heading">Ready to redefine<br/>your hair routine?</h2>
+      <a href="#products" class="btn-primary btn-large">Shop the Collection</a>
+    </div>
+    <div class="cta-grid-deco" aria-hidden="true"></div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="site-footer" id="about" aria-label="Site footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-mark logo-mark--footer">P</span>
+        <p class="footer-tagline">Engineering hair care for the future.</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter / X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.97C5.12 20 12 20 12 20s6.88 0 8.59-.45a2.78 2.78 0 0 0 1.95-1.97A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#">Hair Dryers</a></li>
+            <li><a href="soon.html">Hair Stylers</a></li>
+            <li><a href="soon.html">Vacuum Cleaners</a></li>
+            <li><a href="soon.html">Air Purifiers</a></li>
+            <li><a href="soon.html">Headphones</a></li>
+            <li><a href="soon.html">Lighting</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="tel:+998971309929">Contact Us</a></li>
+            <li><a href="https://t.me/wood_xvii">Contact Us by Telegram</a></li>
+            <li><a href="#">Register Machine</a></li>
+            <li><a href="#">Warranty</a></li>
+            <li><a href="#">Spare Parts</a></li>
+            <li><a href="#">Find a Store</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="company.html#about">About Pureal</a></li>
+            <li><a href="company.html#careers">Careers</a></li>
+            <li><a href="company.html#business">For Business</a></li>
+            <li><a href="company.html#newsroom">Newsroom</a></li>
+            <li><a href="company.html#sustainability">Sustainability</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-legal">© 2025 Pureal Technology Ltd. All rights reserved.</p>
+      <div class="footer-legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Terms of Sale</a>
+        <a href="#">Accessibility</a>
+      </div>
+      <div class="footer-region-display">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span id="footerRegionLabel">Uzbekistan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
